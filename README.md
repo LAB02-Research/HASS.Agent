@@ -86,6 +86,7 @@ Summary of the core functions:
 
 * **Media Player**: use HASS.Agent as a mediaplayer device: see and control what's playing and send text-to-speech.
   - *This requires the installation of the [HASS.Agent integration](https://github.com/LAB02-Research/HASS.Agent-Integration)*.
+  - *Requires Windows 11 or later.*
 
 * **Quick Actions**: use a keyboard shortcut to quickly pull up a command interface, through which you can control Home Assistant entities - or, assign a keyboard shortcut to individual Quick Actions for even faster triggering.
 
