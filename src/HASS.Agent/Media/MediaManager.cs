@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using System.Text.Json;
 using Windows.Media.Control;
 using Windows.Media.Playback;
@@ -46,7 +47,13 @@ namespace HASS.Agent.Media
             }
 
             // try to initialize and prepare Windows' mediaplayer platform
-            // todo: optional, but add an OS check - not all OSs support this
+            if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000))
+            {
+                Log.Warning("[MEDIA] Windows 11 or later is required, disabling media player component");
+                Variables.AppSettings.MediaPlayerEnabled = false;
+                return;
+            }
+
             try
             {
                 // create the objects
